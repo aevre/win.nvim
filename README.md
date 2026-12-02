@@ -180,7 +180,7 @@ require("win")({
 })
 ```
 
-Table fields: `bg` (default `#000000`), `blend` (default `60`), `transparent` (default `true`), and `win` (backdrop-window overrides). A backdrop is only created for floats when `termguicolors` is enabled, blend is not `100`, and the current background/transparent settings allow it. A transparent `Normal` background with the default `transparent = true` skips the backdrop.
+Table fields: `bg` (default `#000000`), `blend` (default `60`), `transparent` (default `true`), and `win` (backdrop-window overrides). A backdrop is created for floats when `termguicolors` is enabled and blend is not `100`, including when the `Normal` background is transparent. In that case the backdrop's `winblend` still controls how much of the underlying UI shows through. `EndOfBuffer` is mapped to the backdrop background so empty rows are shaded consistently.
 
 ## Highlight groups
 

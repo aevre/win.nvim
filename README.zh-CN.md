@@ -178,7 +178,7 @@ require("win")({
 })
 ```
 
-配置项为 `bg`（默认 `#000000`）、`blend`（默认 `60`）、`transparent`（默认 `true`）和 `win`（遮罩窗口的配置覆盖项）。只有在浮动窗口、启用 `termguicolors`、blend 不等于 `100`，且当前背景/透明度条件允许时才会创建遮罩。默认 `transparent = true` 且 `Normal` 背景透明时会跳过遮罩。
+配置项为 `bg`（默认 `#000000`）、`blend`（默认 `60`）、`transparent`（默认 `true`）和 `win`（遮罩窗口的配置覆盖项）。浮动窗口启用 `termguicolors` 且 blend 不等于 `100` 时会创建遮罩，包括 `Normal` 背景透明的情况；此时遮罩的 `winblend` 仍控制底层界面的透出程度。`EndOfBuffer` 也会映射到遮罩背景，确保空白行一致变暗。
 
 ## 高亮组
 
