@@ -113,7 +113,7 @@ function M.drop(self)
 		---@diagnostic disable-next-line: need-check-nil
 		zindex = self.opts.zindex - 1,
 		wo = {
-			winhighlight = "Normal:" .. group,
+			winhighlight = "Normal:" .. group .. ",EndOfBuffer:" .. group,
 			winblend = winblend,
 			colorcolumn = "",
 		},

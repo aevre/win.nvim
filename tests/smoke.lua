@@ -98,6 +98,7 @@ local function test()
 	assert(float.backdrop and float.backdrop:valid())
 	assert(vim.wo[float.win].winblend == 17)
 	assert(vim.wo[float.backdrop.win].winblend == 40)
+	assert(vim.wo[float.backdrop.win].winhighlight:find("EndOfBuffer:AevreWinBackdrop_", 1, true))
 	local drop_buf = float.backdrop.buf
 	float:close()
 	assert(not api.nvim_buf_is_valid(drop_buf))
