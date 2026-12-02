@@ -103,6 +103,18 @@ local function test()
 	float:close()
 	assert(not api.nvim_buf_is_valid(drop_buf))
 
+	api.nvim_set_hl(0, "Normal", { bg = "NONE" })
+	local transparent = Win({ backdrop = 60 })
+	assert(transparent.backdrop and transparent.backdrop:valid())
+	assert(vim.wo[transparent.backdrop.win].winblend == 60)
+	transparent:close()
+	local opaque = Win({ backdrop = { transparent = false, bg = "#0000ff" } })
+	assert(opaque.backdrop and vim.wo[opaque.backdrop.win].winblend == 0)
+	local opaque_group = vim.wo[opaque.backdrop.win].winhighlight:match("Normal:([^,]+)")
+	assert(api.nvim_get_hl(0, { name = opaque_group, link = false }).bg == 0x0000ff)
+	opaque:close()
+	api.nvim_set_hl(0, "Normal", { bg = "#202020" })
+
 	local external = Win({})
 	local closes = 0
 	external.opts.on_close = function()

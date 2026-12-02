@@ -73,22 +73,14 @@ function M.drop(self)
 	backdrop = vim.tbl_extend("force", { bg = "#000000", blend = 60, transparent = true }, backdrop)
 	---@cast backdrop win.Backdrop
 
-	if
-		(M.transparent() and backdrop.transparent)
-		or not vim.o.termguicolors
-		or backdrop.blend == 100
-		or not self:is_floating()
-	then
+	if not vim.o.termguicolors or backdrop.blend == 100 or not self:is_floating() then
 		return
 	end
 
 	local bg, winblend = backdrop.bg or "#000000", backdrop.blend
 
 	if not backdrop.transparent then
-		if M.transparent() then
-			---@diagnostic disable-next-line: assign-type-mismatch
-			bg = "NONE"
-		else
+		if not M.transparent() then
 			local normal_bg = hl_color("Normal", "bg")
 			if normal_bg then
 				bg = blend(normal_bg, bg, (winblend or 0) / 100)

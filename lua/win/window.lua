@@ -379,7 +379,7 @@ function M.show(self)
 	for k, v in pairs(self.opts.w or {}) do
 		vim.w[self.win][k] = v
 	end
-	if transparent() then
+	if transparent() and self.opts.bo.filetype ~= "win_backdrop" then
 		---@diagnostic disable-next-line: need-check-nil
 		self.opts.wo.winblend = 0
 	end
