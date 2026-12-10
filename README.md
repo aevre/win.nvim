@@ -15,8 +15,7 @@ A standalone Neovim module for creating and managing floating windows and splits
 
 ## Requirements
 
-- Neovim 0.9 or newer.
-- Neovim 0.10 or newer for window footers. On older versions footers are omitted.
+- Neovim 0.13 or newer.
 
 ## Installation
 
@@ -61,7 +60,7 @@ Instances open immediately by default. Use `Win.setup({ win = { ... } })` for sh
 
 ## Configuration
 
-Neovim's `nvim_open_win()` fields are supported where applicable, including `relative`, `anchor`, `focusable`, `zindex`, `title`, and `title_pos`. Additional options:
+Neovim's `nvim_open_win()` fields are supported where applicable, including `relative`, `anchor`, `focusable`, `mouse`, `zindex`, `title`, and `title_pos`. Splits use the native API, and split windows are resized with `nvim_win_resize()`. Additional options:
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -83,7 +82,7 @@ Neovim's `nvim_open_win()` fields are supported where applicable, including `rel
 | `b`, `w` | `{}` | Buffer-local and window-local variables. |
 | `keys` | `{ q = "close" }` | Buffer-local mappings (see [Keys and actions](#keys-and-actions)). |
 | `actions` | unset | Named actions available to mappings. |
-| `footer_keys` | `false` | Show mappings in the footer (Neovim 0.10+). `true` shows all configured keys; an array filters them. |
+| `footer_keys` | `false` | Show mappings in the footer. `true` shows all configured keys; an array filters them. |
 | `resize` | `true` | Recalculate on editor resize. |
 | `fixbuf` | `true` | Restore this instance's buffer if another buffer is opened in its window. |
 | `stack` | `false` | Stack split windows with the same position. |

@@ -6,8 +6,7 @@
 
 ## 环境要求
 
-- Neovim 0.9 或更新版本。
-- 窗口 footer 需要 Neovim 0.10 或更新版本；旧版本会忽略 footer。
+- Neovim 0.13 或更新版本。
 
 ## 安装
 
@@ -54,7 +53,7 @@ panel:toggle()
 
 ## 配置项
 
-适用时也支持 Neovim `nvim_open_win()` 的标准窗口配置字段，包括 `relative`、`anchor`、`focusable`、`zindex`、`title` 和 `title_pos`。以下是 `win.nvim` 扩展选项。
+适用时也支持 Neovim `nvim_open_win()` 的标准窗口配置字段，包括 `relative`、`anchor`、`focusable`、`mouse`、`zindex`、`title` 和 `title_pos`。split 使用原生 API，分屏窗口通过 `nvim_win_resize()` 调整尺寸。以下是 `win.nvim` 扩展选项。
 
 | 选项 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -76,7 +75,7 @@ panel:toggle()
 | `b`、`w` | `{}` | buffer-local 和 window-local 变量。 |
 | `keys` | `{ q = "close" }` | buffer-local 按键映射，详见下文。 |
 | `actions` | 未设置 | 可由 `keys` 调用的自定义动作。 |
-| `footer_keys` | `false` | 在 footer 显示映射；仅 Neovim 0.10+ 支持。`true` 显示所有已配置按键，字符串数组可筛选。 |
+| `footer_keys` | `false` | 在 footer 显示映射。`true` 显示所有已配置按键，字符串数组可筛选。 |
 | `resize` | `true` | 编辑器尺寸变化时重新计算窗口。 |
 | `fixbuf` | `true` | 有其他 buffer 在该窗口打开时，恢复本实例的 buffer。 |
 | `stack` | `false` | 相同位置的分屏窗口叠放，而不是继续增加分屏。 |
