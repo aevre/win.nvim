@@ -124,9 +124,13 @@ function M.close(self, opts)
 	local win = self.win
 	local buf = wipe and self.buf
 	local scratch_buf = self.scratch_buf ~= self.buf and self.scratch_buf or nil
+	local augroup = self.augroup
 	self:on_close()
 
 	local close = function()
+		if self.win ~= win or self.augroup ~= augroup then
+			return
+		end
 		local errors = {} ---@type string[]
 		local window_closed = not (win and vim.api.nvim_win_is_valid(win))
 		if not window_closed then
@@ -163,8 +167,8 @@ function M.close(self, opts)
 		if buf then
 			self.buf = nil
 		end
-		if self.augroup then
-			pcall(vim.api.nvim_del_augroup_by_id, self.augroup)
+		if self.augroup == augroup then
+			pcall(vim.api.nvim_del_augroup_by_id, augroup)
 			self.augroup = nil
 		end
 	end
